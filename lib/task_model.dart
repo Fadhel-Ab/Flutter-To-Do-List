@@ -1,0 +1,3 @@
+class tasks {
+  final na
+}
