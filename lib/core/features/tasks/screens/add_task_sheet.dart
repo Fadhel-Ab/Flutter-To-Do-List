@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import 'package:to_do_list/core/features/tasks/models/task_model.dart';
+import 'package:to_do_list/core/features/tasks/provider/task_provider.dart';
 
 class AddTaskSheet extends StatefulWidget {
-  final Function(String title, DateTime date, String desc) add;
-  final DateTime parentDate;
-  const AddTaskSheet({super.key, required this.add, required this.parentDate});
+  const AddTaskSheet({super.key});
   @override
   State<StatefulWidget> createState() {
     return AddTaskSheetState();
   }
-}
-
-List<String> onClick(String one, String two) {
-  return [one, two];
 }
 
 class AddTaskSheetState extends State<AddTaskSheet> {
@@ -65,12 +62,16 @@ class AddTaskSheetState extends State<AddTaskSheet> {
               onPressed: () {
                 final first = _titleController.text;
                 final second = _descController.text;
-                if (first != null && first.isNotEmpty) {
-                  widget.add(first, widget.parentDate, second);
+                if (first.isNotEmpty) {
+                  final provider = context.read<TaskProvider>();
+                  provider.addTask(
+                    title: first,
+                    desc: second,
+                    date: provider.selectedDate,
+                  );
                 }
 
-                Navigator.pop(context, {'title': first, 'desc': second});
-                onClick(first, second);
+                Navigator.pop(context);
               },
               child: const Text('Add'),
             ),

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 class Task {
   final String id;
   final String title;
@@ -9,7 +11,7 @@ class Task {
     required this.id,
     required this.title,
     required this.description,
-    required this.date, 
+    required this.date,
     this.isCompleted = false,
   });
 
@@ -25,6 +27,26 @@ class Task {
       description: description ?? this.description,
       date: date ?? this.date,
       isCompleted: isCompleted ?? this.isCompleted,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'date': date.toIso8601String(),
+      'isCompleted': isCompleted,
+    };
+  }
+
+  factory Task.fromJson(Map<String, dynamic> json) {
+    return Task(
+      id: json['id'],
+      title: json['title'],
+      description: json['description'],
+      date: DateTime.parse(json['date']),
+      isCompleted: json['isCompleted'],
     );
   }
 }

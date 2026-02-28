@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import 'package:to_do_list/core/features/tasks/provider/task_provider.dart';
 
 class CalendarView extends StatelessWidget {
-  final DateTime selectedDate;
-  final ValueChanged<DateTime> onDateSelected;
+ 
 
-  const CalendarView({
-    super.key,
-    required this.selectedDate,
-    required this.onDateSelected,
-  });
+  const CalendarView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final selectedDate = context.watch<TaskProvider>().selectedDate;
+
     return SizedBox(
       height: 70,
       child: Row(
@@ -20,14 +19,21 @@ class CalendarView extends StatelessWidget {
         children: [
           IconButton(
             onPressed: () {
-              onDateSelected(selectedDate.subtract(const Duration(days: 1)));
+              final provider = context.read<TaskProvider>();
+              provider.changeDate(
+                provider.selectedDate.subtract(const Duration(days: 1)),
+              );
             },
             icon: const Icon(Icons.chevron_left),
           ),
           _DateDisplay(date: selectedDate),
           IconButton(
             onPressed: () {
-              onDateSelected(selectedDate.add(const Duration(days: 1)));
+              final provider=context.read<TaskProvider>();
+              provider.changeDate(
+                provider.selectedDate.add(const Duration(days: 1)),
+              );
+              
             },
             icon: Icon(Icons.chevron_right),
           ),
